@@ -1,8 +1,8 @@
-## omikuji-scripts
+## mitsuki-scripts
 
-Community scripts for [omikuji](https://github.com/omikuji-launcher/omikuji). A script is a single TOML file that describes how to set up a game: pick a prefix, run winetricks, download an installer, run it, register the result in the library. Omikuji renders the inputs as a form, runs the steps, and streams the output.
+Community scripts for [mitsuki](https://github.com/mitsuki-launcher/mitsuki). A script is a single TOML file that describes how to set up a game: pick a prefix, run winetricks, download an installer, run it, register the result in the library. Mitsuki renders the inputs as a form, runs the steps, and streams the output.
 
-In omikuji: **+** button, then **Install script**. Local scripts show right away, typing in the search also looks up this repo. Installing a remote script downloads just that script's folder (deletable, tho manually).
+In mitsuki: **+** button, then **Install script**. Local scripts show right away, typing in the search also looks up this repo. Installing a remote script downloads just that script's folder (deletable, tho manually).
 
 > [!WARNING]
 > Read the bottom of this README before opening a PR!!!!!
@@ -143,7 +143,7 @@ how it resolves, in order:
 
 \- otherwise it takes the install folder from `InstallLocation`, else the folder of `DisplayIcon`, else the folder of `UninstallString`, and joins the relative `exe` you declared
 
-\- also the result is checked. If nothing is there, omikuji asks the user to locate it, same as a wrong hardcoded path
+\- also the result is checked. If nothing is there, mitsuki asks the user to locate it, same as a wrong hardcoded path
 
 ! When `DisplayIcon` is an icon file rather than an exe, declare a relative `exe` alongside the key:
 
@@ -189,7 +189,7 @@ when = { region = "CN" }
 | field | required | notes |
 |---|---|---|
 | `name` | yes | library entry name |
-| `exe` | yes, unless `exe_from_registry` | checked after the steps run. If it is missing, omikuji asks the user to locate it |
+| `exe` | yes, unless `exe_from_registry` | checked after the steps run. If it is missing, mitsuki asks the user to locate it |
 | `exe_from_registry` | no | uninstall key name, used when the install folder isn't predictable, see [Exes resolve](#exes-resolve) |
 | `runner` | no | `wine` (default) or `native` |
 | `wine_version` | no | runner for the wine steps and the registered game. `"system"` forces system wine. without steps use system wine and the game gets the user's default runner |
@@ -222,7 +222,7 @@ These rules are mandatory in order to make the CI merge your PR:
 - allowed files: `.toml`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg`
 - toml up to 64KB, images up to 1MB
 - the icon path must point at a file inside the script folder
-- the script must pass the same validation omikuji runs
+- the script must pass the same validation mitsuki runs
 
 Test before opening a PR: **+**, **Install script**, **Use local**, pick your toml.
 
